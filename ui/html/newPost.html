@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Development - Reboot01 Forum</title>
+    <link rel="stylesheet" href="/static/css/forum.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <h1><a href="/">💻 Reboot01 Forum</a></h1>
+      <div class="profile">
+        <span>Welcome, {{.User.UserName}}</span>
+        <a href="/likedPosts">Liked Posts</a>
+        <a href="/createdPosts">Created Posts</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </header>
+
+    <form class="new-post-content" action="/createPost" method="POST">
+      {{if .ErrorMessage}}
+      <div class="error-label">
+          ⚠️ {{.ErrorMessage}}
+      </div>
+      {{end}}
+        <label for="Title">Title</label>
+        <input type="text" name="Title" placeholder="Title of Your Post (50 characters Max)" maxlength="50" required />
+        <fieldset>
+          <legend>Categories</legend>
+          <span>Please select at least one category</span>
+          {{range .Categories}}
+          <div>
+            <input type="checkbox" id="{{.CategoryName}}" name="categories" value="{{.CategoryID}}" />
+            <label for="{{.CategoryName}}">{{.CategoryName}}</label>
+          </div>
+          {{end}}
+        </fieldset>
+        <label for="PostText">Post Body</label>
+        <textarea id="post-body" name="PostText" rows="5" cols="50" placeholder="Enter your post body here... (500 character limit)" maxlength="500" required ></textarea>
+        <button type="submit">Create Post</button>
+    </form>
+  </body>
+</html>

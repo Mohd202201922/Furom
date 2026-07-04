@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Development - Reboot01 Forum</title>
+    <link rel="stylesheet" href="/static/css/forum.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <h1><a href="/">💻 Reboot01 Forum</a></h1>
+      <div class="profile">
+        {{if .User.UserID}}
+          <span>Welcome, {{.User.UserName}}</span>
+          <a class="new-post-btn" href="/newPost">+ New Post</a>
+          <a href="/likedPosts">Liked Posts</a>
+          <a href="/createdPosts">Created Posts</a>
+          <a href="/logout">Logout</a>
+        {{else}}
+          <a class="new-post-btn" href="/loginPage">+ New Post</a>
+          <a href="/loginPage">Login</a>
+          <a href="/joinPage">Sign up</a>
+        {{end}}
+      </div>
+    </header>
+
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span>&gt;</span>
+      
+      {{range .Post.Categories}}
+        <a href="/category?id={{.CategoryID}}" class="category-tag">{{.CategoryName}}</a>
+      {{end}}
+      
+      <span>&gt;</span>
+      <span>{{.Post.PostTitle}}</span>
+    </div>
+
+    <section class="post-content">
+      <div class="post-top">
+        <h2>{{.Post.PostTitle}}</h2>
+        <h3>{{.Post.UserName}}</h3>
+      </div>
+
+      <div class="post-mid">
+        <p>{{.Post.PostContent}}</p>
+      </div>
+      
+      <div class="post-bot">
+      <div class="vote-container">
+        <form action="/rate" method="POST" style="display:inline;">
+            <input type="hidden" name="type" value="post">
+            <input type="hidden" name="id" value="{{.Post.PostID}}">
+            <input type="hidden" name="action" value="1">
+            <button class="vote-btn" title="Like">
+              👍 Like <span class="count">{{ .Post.LikeCount }}</span>
+            </button>
+        </form>
+
+        <form action="/rate" method="POST" style="display:inline;">
+            <input type="hidden" name="type" value="post">
+            <input type="hidden" name="id" value="{{.Post.PostID}}">
+            <input type="hidden" name="action" value="-1">
+            <button class="vote-btn" title="Dislike">
+              👎 Dislike <span class="count">{{ .Post.DislikeCount }}</span>
+            </button>
+        </form>
+      </div>
+      <span>{{.Post.CreatedAt}}</span>
+    </div>
+
+    <section class="post-comments">
+      <h4>Comments ({{len .Comments}})</h4>
+      {{ range .Comments }}
+      <div class="comment-box">
+        <h3>{{.UserName}}</h3>
+        <span> {{ .CreatedAt }}</span>
+        <p>{{.CommentContent}}</p>
+
+        <div class="vote-container">
+          <form action="/rate" method="POST" style="display:inline;">
+              <input type="hidden" name="type" value="comment">
+              <input type="hidden" name="id" value="{{.CommentID}}">
+              <input type="hidden" name="action" value="1">
+              <button class="vote-btn">
+                👍 Like <span class="count">{{.LikeCount}}</span>
+              </button>
+          </form>
+
+          <form action="/rate" method="POST" style="display:inline;">
+              <input type="hidden" name="type" value="comment">
+              <input type="hidden" name="id" value="{{.CommentID}}">
+              <input type="hidden" name="action" value="-1">
+              <button class="vote-btn">
+                👎 Dislike <span class="count">{{.DislikeCount}}</span>
+              </button>
+          </form>
+        </div>
+      </div>
+      
+      {{ end }}
+
+      </div>
+    </section>
+
+    <section class="comment-on-post">
+      {{if .User.UserID}}
+        <h2>Comment Your Thoughts...</h2>
+        <form action="/post" method="POST">
+            <input type="hidden" name="id" value="{{ .Post.PostID }}">
+            <textarea name="commentContent" placeholder="Type your comment here... (max 100 characters)" maxlength="100" required></textarea> 
+            <button type="submit" class="new-post-btn">Comment</button>
+        </form>
+      {{else}}
+        <a href="/loginPage"><h2>Login to Leave a Comment</h2></a>
+      {{end}}
+    </section>
+  </body>
+</html>

@@ -1,0 +1,846 @@
+/* -------------------- Base Styles -------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0f1115;
+  color: #e2e2e2;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: #00b7ff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #66d9ff;
+}
+
+/* Error Message Label */
+.error-label {
+  background-color: rgba(255, 77, 77, 0.1); /* Light red background */
+  border: 1px solid #ff4d4d;               /* Red border */
+  color: #ff4d4d;                          /* Red text */
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* -------------------- Header -------------------- */
+header {
+  background-color: #1a1d24;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: #00b7ff;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile a {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.profile button {
+  background-color: #00b7ff;
+  border: none;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profile button:hover {
+  background-color: #0090cc;
+}
+
+/* -------------------- Main Page Layout -------------------- */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(180deg, #1a1d24, #0f1115);
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  color: #00b7ff;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  color: #bfbfbf;
+  font-size: 1.1rem;
+}
+
+.main-page-body {
+    display: flex;          
+    flex-direction: row;       
+    align-items: flex-start;   
+    gap: 20px;                
+    max-width: 100%;
+    margin: 20px auto;         
+    padding: 0 20px;
+}
+
+.forum-container {
+    flex: 0 0 20%;
+    min-width: 200px;    
+    background-color: #2c2f33; 
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    top: 20px; 
+}
+
+.category {
+    background-color: #23272a;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.category:hover {
+    background-color: #7289da;
+}
+
+.category a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    display: block;
+}
+
+.all-posts {
+    flex: 1;                   
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+}
+
+.subforum-header {
+    background-color: #2c2f33;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+    align-items: center;      
+}
+
+.filter-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #99aab5;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filter-btn:hover {
+    background-color: #7289da;
+    color: white;
+}
+
+/* -------------------- Category/Post List Header -------------------- */
+.breadcrumb {
+  width: 90%;
+  max-width: 1000px;
+  margin: 1rem auto 0.5rem;
+  font-size: 0.9rem;
+  color: #bfbfbf;
+}
+
+.breadcrumb a {
+  color: #00b7ff;
+}
+
+.breadcrumb span {
+  color: #666;
+  margin: 0 0.3rem;
+}
+
+.subforum-header {
+  width: 90%;
+  max-width: 1000px;
+  margin: 1rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #181b22;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.subforum-header h2 {
+  color: #00b7ff;
+  font-size: 1.3rem;
+}
+
+.new-post-btn {
+  background-color: #00b7ff;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.new-post-btn:hover {
+  background-color: #0090cc;
+}
+
+.category-tag {
+    background-color: #2c2f36;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 5px;
+    font-size: 0.9rem;
+    color: #00b7ff;
+    text-decoration: none;
+}
+.category-tag:hover {
+    background-color: #3a3f4b;
+    color: #66d9ff;
+}
+
+/* -------------------- Posts Table Layout -------------------- */
+
+.posts-table {
+  width: 90%;
+  max-width: 1000px;
+  margin: 1rem auto 2rem; 
+  border-collapse: separate; 
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #181b22;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.posts-header {
+  background-color: #1e2129;
+  font-weight: bold;
+  color: #00b7ff;
+  text-align: left;
+}
+
+.posts-table th,
+.posts-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #2a2d33;
+}
+
+.posts-table thead tr th:first-child,
+.posts-table tbody tr td:first-child {
+  padding-left: 1.5rem; 
+}
+
+.posts-table thead tr th:last-child,
+.posts-table tbody tr td:last-child {
+  padding-right: 1.5rem; 
+}
+
+.posts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.post-row {
+  transition: background-color 0.1s;
+  overflow: hidden;
+}
+
+.post-row:hover {
+  background-color: #20232b;
+}
+
+.posts-table .col-topic {
+  width: 50%; 
+  white-space: normal; 
+}
+.posts-table .col-author {
+  width: 20%;
+  white-space: nowrap; 
+}
+.posts-table .col-replies {
+  width: 10%;
+  text-align: center;
+  white-space: nowrap;
+}
+.posts-table .col-last-activity {
+  width: 20%;
+  text-align: right; 
+  white-space: nowrap;
+}
+
+.post-title a {
+  font-weight: 500;
+  display: block; 
+  overflow: hidden;
+}
+.post-author,
+.post-replies,
+.post-last {
+  color: #bfbfbf;
+  font-size: 0.9rem;
+}
+
+/* -------------------- Main Post Layout -------------------- */
+
+.post-content {
+  background-color: #1e2129;
+  padding: 2rem;
+  border-radius: 10px;
+  margin: 2rem auto;
+  width: 90%;
+  max-width: 1000px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Header: Title and Author */
+.post-top {
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #2c2f36;
+  padding-bottom: 1rem;
+  overflow-wrap: break-word;
+}
+
+.post-top h2 {
+  color: #00b7ff;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-top h3 {
+  color: #bfbfbf;
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.post-mid p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #e2e2e2;
+  margin-bottom: 2rem;
+  overflow-wrap: break-word;
+}
+
+.post-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #2c2f36;
+  padding-top: 1rem;
+}
+
+.post-bot .vote-container {
+  margin-top: 0;
+}
+
+.post-bot span {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* -------------------- Comments Section -------------------- */
+
+.post-comments {
+  width: 90%;
+  max-width: 1000px;
+  margin: 2rem auto;
+}
+
+.post-comments h4 {
+  color: #00b7ff;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.comment-box {
+  background-color: #181b22;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.comment-box h3 {
+  display: inline;
+  color: #e2e2e2;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.comment-box span {
+  color: #9f9f9f;
+  font-size: 0.8rem;
+  float: right;
+}
+
+.comment-box p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+
+/* -------------------- Likes/Dislike Buttons -------------------- */
+
+.vote-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.vote-container form {
+  display: inline-block;
+  margin: 0;
+}
+
+.vote-btn {
+  background-color: #2c2f36;
+  border: 1px solid #3a3f4b;
+  color: #bfbfbf;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  width: auto;
+}
+
+.vote-btn:hover {
+  background-color: #3a3f4b;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.vote-btn:active {
+  transform: translateY(1px);
+}
+
+.like-btn:hover {
+  border-color: #4caf50;
+  color: #a5d6a7;
+}
+
+.dislike-btn:hover {
+  border-color: #f44336;
+  color: #ef9a9a;
+}
+
+.count {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.comment-box .comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.comment-box h3 {
+  margin: 0;
+  color: #00b7ff;
+}
+
+/* -------------------- Comment Section -------------------- */
+
+.comment-on-post {
+  width: 90%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  background-color: #1e2129;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.comment-on-post h2 {
+  color: #00b7ff;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.comment-on-post form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.comment-on-post textarea {
+  width: 100%;
+  min-height: 120px;
+  background-color: #181b22; 
+  color: #e2e2e2;           
+  border: 1px solid #2c2f36;
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 1rem;
+  font-family: inherit;  
+  resize: vertical;    
+  transition: border-color 0.3s;
+}
+
+.comment-on-post textarea:focus {
+  outline: none;
+  border-color: #00b7ff;   
+}
+
+/* Align the button nicely */
+.comment-on-post form button {
+  align-self: flex-start;  
+  width: auto;            
+  padding: 0.8rem 2rem;
+  font-weight: bold;
+}
+
+
+/* -------------------- Error Page -------------------- */
+
+.error-form-container {
+  border-radius: 20px;
+  margin: 60px auto 0 auto;
+  width: 60%;
+  max-width: 480px;
+  padding: 32px 28px 28px 28px;
+  border: 1.5px solid #2c2f36;
+  background-color: #1e2129;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error-form-container h1,
+.error-form-container h2 {
+  color: #00b7ff;
+  text-align: center;
+}
+
+.error-form-container h1 {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+}
+
+.error-form-container h2 {
+  font-size: 1.2em;
+  font-weight: normal;
+}
+
+.error-form-container button {
+  background-color: #00b7ff;
+  color: #fff;
+  height: 46px;
+  width: 70%;
+  max-width: 300px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1.09em;
+  font-weight: bold;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.error-form-container button:hover {
+  background-color: #0090cc;
+  color: #fff;
+}
+
+/* -------------------- Form Styles (Login/Join Pages) -------------------- */
+
+.center-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 6rem;
+  width: 100%;
+}
+
+.form-container {
+  background-color: #1e2129;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 300px;
+}
+
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.form-container input,
+.form-container button {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: none;
+}
+
+.form-container button {
+  background-color: #00b7ff;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-container button:hover {
+  background-color: #0090cc;
+}
+
+.form-links {
+  text-align: center;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* -------------------- New Post Page -------------------- */
+
+.new-post-content {
+  width: 90%;
+  max-width: 800px;
+  margin: 3rem auto;
+  background-color: #1e2129;
+  padding: 2.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+
+.new-post-content input[type="text"] {
+  width: 100%;
+  padding: 1rem;
+  background-color: #181b22;
+  border: 1px solid #2c2f36;
+  border-radius: 8px;
+  color: #e2e2e2;
+  font-size: 1.1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.new-post-content input[type="text"]:focus {
+  border-color: #00b7ff;
+}
+
+.new-post-content textarea {
+  width: 100%;
+  min-height: 300px;
+  padding: 1rem;
+  background-color: #181b22;
+  border: 1px solid #2c2f36;
+  border-radius: 8px;
+  color: #e2e2e2;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.new-post-content textarea:focus {
+  border-color: #00b7ff;
+}
+
+.new-post-content button {
+  background-color: #00b7ff;
+  color: #fff;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  align-self: flex-start;
+}
+
+.new-post-content button:hover {
+  background-color: #0090cc;
+}
+
+/* -------------------- New Post Categories -------------------- */
+
+.new-post-content fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.new-post-content fieldset span {
+  width: 100%;
+  display: block;
+  margin-bottom: 10px;
+  color: #888;
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+.new-post-content legend {
+  width: 100%;
+  font-size: 1.1rem;
+  color: #bfbfbf;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.new-post-content input[type="checkbox"] {
+  display: none;
+}
+
+.new-post-content input[type="checkbox"] + label {
+  background-color: #2c2f36;
+  color: #bfbfbf;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1px solid #3a3f4b;
+  transition: all 0.2s ease;
+  user-select: none;
+  display: inline-block;
+}
+
+.new-post-content input[type="checkbox"] + label:hover {
+  background-color: #3a3f4b;
+  border-color: #555;
+  color: #fff;
+}
+
+.new-post-content input[type="checkbox"]:checked + label {
+  background-color: #00b7ff;
+  color: #fff;
+  border-color: #00b7ff;
+  box-shadow: 0 0 8px rgba(0, 183, 255, 0.5);
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 768px) {
+    .main-page-body {
+        flex-direction: column;
+    }
+    .forum-container {
+        flex: 0 0 100%;        /* Full width on mobile */
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .all-posts {
+        flex: 0 0 100%;
+    }
+}
+
+@media (max-width: 700px) {
+  /* Override table layout for mobile screens */
+  .posts-table {
+    display: block;
+  }
+
+  .posts-table thead {
+    display: none;
+  }
+
+  .posts-table tbody,
+  .posts-table tr {
+    display: block;
+    border: none;
+  }
+
+  .posts-table tr {
+    border-bottom: 2px solid #2c2f36;
+    margin-bottom: 10px;
+    padding: 10px 0;
+  }
+
+  .posts-table td {
+    display: block;
+    width: 100% !important;
+    padding: 0.25rem 1rem;
+    text-align: left !important;
+    white-space: normal;
+  }
+
+  .post-replies,
+  .post-last {
+    display: block;
+  }
+
+  .subforum-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .post-bot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liked Posts - Reboot01 Forum</title>
+    <link rel="stylesheet" href="/static/css/forum.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <!-- Header -->
+    <header>
+      <h1><a href="/">💻 Reboot01 Forum</a></h1>
+      <div class="profile">
+          <span>Welcome, {{.User.UserName}}</span>
+          <a class="new-post-btn" href="/newPost">+ New Post</a>
+          <a href="/likedPosts">Liked Posts</a>
+          <a href="/createdPosts">Created Posts</a>
+          <a href="/logout">Logout</a>
+      </div>
+    </header>
+
+    <!-- Likes Header -->
+    <div class="subforum-header" style="justify-content: center">
+      <h2>❤️ Liked Posts</h2>
+    </div>
+
+    <!-- Posts List -->
+    <table class="posts-table">
+      <thead>
+        <tr class="posts-header">
+          <th class="col-topic">Topic</th>
+          <th class="col-author">Author</th>
+          <th class="col-replies">Replies</th>
+          <th class="col-last-activity">Last Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Posts}}
+        <tr class="post-row">
+          <td class="col-topic post-title">
+            <a href="/post?id={{.PostID}}"> {{.PostTitle}} </a>
+          </td>
+          <td class="col-author post-author">{{.UserName}}</td>
+          <td class="col-replies post-replies">{{.Replies}}</td>
+          <td class="col-last-activity post-last">{{.CreatedAt}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </body>
+</html>

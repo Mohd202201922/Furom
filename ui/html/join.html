@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Create Account</title>
+    <link rel="stylesheet" href="/static/css/forum.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <h1><a href="/">💻 Reboot01 Forum</a></h1>
+    </header>
+
+    <!-- Centered Form -->
+    <div class="center-wrapper">
+      <div class="form-container">
+        <h2>Create Account</h2>
+
+        <form method="POST" action="/join">
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="text" name="username" placeholder="Username" required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            minlength="8"
+            maxlength="20"
+            required
+          />
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            minlength="8"
+            maxlength="20"
+            required
+          />
+          <button type="submit">Create Account</button>
+          {{if .}}
+          <pre>{{.}}</pre>
+          {{else}}
+          <pre></pre>
+          {{end}}
+        </form>
+
+        <div class="form-links">
+          <a href="/loginPage">Login</a>
+          <a href="/">Back</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

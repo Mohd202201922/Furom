@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/css/forum.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <h1><a href="/">💻 Reboot01 Forum</a></h1>
+    </header>
+
+    <!-- Centered Form -->
+    <div class="center-wrapper">
+      <div class="form-container">
+        <h2>Login</h2>
+        <form method="POST" action="/login">
+          <input type="email" name="email" placeholder="Email" required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+          <button type="submit">Login</button>
+        </form>
+        <div class="form-links">
+          <a href="/joinPage">Create an account</a>
+          <a href="/">Back</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

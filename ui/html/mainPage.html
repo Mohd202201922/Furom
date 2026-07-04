@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reboot01 Forum</title>
+    <link rel="stylesheet" href="/static/css/forum.css" />
+  </head>
+  <body>
+    <!-- Header -->
+     <header>
+      <h1><a href="/">💻 Reboot01 Forum</a></h1>
+      <div class="profile">
+        {{if .User.UserID}}
+          <span>Welcome, {{.User.UserName}}</span>
+          <a class="new-post-btn" href="/newPost">+ New Post</a>
+          <a href="/likedPosts">Liked Posts</a>
+          <a href="/createdPosts">Created Posts</a>
+          <a href="/logout">Logout</a>
+        {{else}}
+          <a class="new-post-btn" href="/loginPage">+ New Post</a>
+          <a href="/loginPage">Login</a>
+          <a href="/joinPage">Sign up</a>
+        {{end}}
+      </div>
+    </header> 
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h2>Welcome to Our Forum</h2>
+      <p>
+        Join discussions on anything and everything you can dream of. The cloud
+        is the limit
+      </p>
+    </section>
+
+    <!-- Forum Categories -->
+    <div class="main-page-body">
+      <main class="forum-container">
+        {{ range .Categories }}
+        <div class="category">
+          <div class="category-header">
+            <a href="/category?id={{.CategoryID}}">{{.CategoryName}}</a>
+          </div>
+        </div>
+        {{ end }}
+      </main>
+
+      <!-- All Posts -->
+      <main class="all-posts">
+      <div class="subforum-header" style="justify-content: center">
+        <h2>📝 All Posts</h2>
+
+        <form class="filter-container" action="/" method="GET">
+            <button class="filter-btn" name="filter" value="all">All</button>
+            <select name="category_id" class="filter-btn" onchange="this.form.submit()">
+              <option value="" disabled selected>Filter by Category</option>
+                {{range .Categories}}
+                  <option value="{{.CategoryID}}">{{.CategoryName}}</option>
+                {{end}}
+            </select>
+        </form>
+      </div>
+
+      <!-- Posts List -->
+      <table class="posts-table">
+        <thead>
+          <tr class="posts-header">
+            <th class="col-topic">Topic</th>
+            <th class="col-author">Author</th>
+            <th class="col-replies">Replies</th>
+            <th class="col-last-activity">Last Activity</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Posts}}
+          <tr class="post-row">
+            <td class="col-topic post-title">
+              <a href="/post?id={{.PostID}}"> {{.PostTitle}} </a>
+            </td>
+            <td class="col-author post-author">{{.UserName}}</td>
+            <td class="col-replies post-replies">{{.Replies}}</td>
+            <td class="col-last-activity post-last">{{.CreatedAt}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+      </main>
+    </div>
+  </body>
+</html>
